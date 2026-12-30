@@ -1,22 +1,20 @@
 # UI 视觉审查与优化
 
-这是一个本地 Codex Skill，用于网页、应用和小程序的 UI 走查及视觉改进。它把 25 条设计建议整理为六类检查清单，覆盖圆角、留白、布局、信息层级、装饰和产品辨识度。用户明确要求、现有品牌规范和无障碍需求优先于清单。
+一套面向网页、应用和小程序的 UI 视觉审查规则，不限定技术框架或工具。25 条原创设计建议整理为六类检查清单，涵盖圆角、留白、布局、信息层级、装饰和产品讲尺度。用户明确要求、现有规范、品牌和无障碍需求优先于清单。
 
-## 在 Codex 中使用
+## 使用
 
-当前目录位于本机的 `~/.codex/skills/ui-visual-review/`。在 Codex 中输入 `$ui-visual-review` 可显式调用。提出 UI 走查或视觉优化任务时，Codex 也可根据 Skill 的描述自动选择。当前对话未显示新 Skill 时，可以在新对话中查找。
+查看 [SKILL.md](SKILL.md) 中的触发条件、工作流程和完整检查清单。可将其作为审查指引提供给使用的 AI 工具，或按该工具的 Skill 格式导入；不同工具的自动加载方式需按各自文档配置，本项目尚未逐一验证。
 
-- `用 $ui-visual-review 检查这张设置页截图，按影响大小列出问题和修改建议。`
-- `用 $ui-visual-review 优化当前详情页的圆角、间距和数字层级，沿用现有品牌规范。`
+在 Codex 中，可将本仓库内容放入 `$CODEX_HOME/skills/ui-visual-review/`；未设置 `CODEX_HOME` 时使用 `~/.codex/skills/ui-visual-review/`，并保留文件结构。新会话中可通过 `$ui-visual-review` 显式调用。
 
-## 目录与复用
+示例：检查设置页截图，按影响大小列出问题和修改建议；或优化详情页的圆角、间距和数字层级，沿用现有品牌规范。
 
-- [SKILL.md](SKILL.md) 包含触发条件、工作流程和完整检查清单。
-- [agents/openai.yaml](agents/openai.yaml) 提供 Codex 界面显示信息。
-- [SOURCE_AND_LICENSE.md](SOURCE_AND_LICENSE.md) 记录规则来源及待确认的许可事项。
+## 文件
 
-在其他本地环境中，可将整个 `ui-visual-review` 文件夹放入该环境的 `$CODEX_HOME/skills/`，未设置 `CODEX_HOME` 时使用 `~/.codex/skills/`。保留文件夹名称和文件结构。Skill 本身只包含文本文件，无额外软件依赖。
+- [SKILL.md](SKILL.md)：规则、工作流程与检查清单。
+- [agents/openai.yaml](agents/openai.yaml)：Codex 界面显示信息。
+- [SOURCE_AND_LICENSE.md](SOURCE_AND_LICENSE.md)：原创来源与许可说明。
+- [LICENSE](LICENSE)：MIT 许可证。
 
-## 发布状态
-
-当前为本地整理稿。公开分发前，请先核实原始规则的来源、署名要求，以及原文和整理稿的分发授权。详见[来源与许可说明](SOURCE_AND_LICENSE.md)。
+本项目仅包含文本文件，无额外软件依赖。尚未完成真实 UI 调用测试。
