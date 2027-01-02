@@ -1,20 +1,26 @@
 # UI 视觉审查与优化
 
-一套面向网页、应用和小程序的 UI 视觉审查规则，不限定技术框架或工具。25 条原创设计建议整理为六类检查清单，涵盖圆角、留白、布局、信息层级、装饰和产品讲尺度。用户明确要求、现有规范、品牌和无障碍需求优先于清单。
+适用于网页、应用和小程序。日常优化直接使用 [SKILL.md](SKILL.md)，全面走查时再看[六类 25 条设计建议](references/checklist.md)。
 
-## 使用
+## 五套方法如何配合
 
-查看 [SKILL.md](SKILL.md) 中的触发条件、工作流程和完整检查清单。可将其作为审查指引提供给使用的 AI 工具，或按该工具的 Skill 格式导入；不同工具的自动加载方式需按各自文档配置，本项目尚未逐一验证。
+入口文件已整合五套方法，使用时无需另装技能或联网查询组件库。
 
-在 Codex 中，可将本仓库内容放入 `$CODEX_HOME/skills/ui-visual-review/`；未设置 `CODEX_HOME` 时使用 `~/.codex/skills/ui-visual-review/`，并保留文件结构。新会话中可通过 `$ui-visual-review` 显式调用。
+| 参考 | 提炼到日常工作中的做法 |
+|---|---|
+| Oil UI | 从用户的首个任务决定画面主次，按需比较有实质区别的布局。 |
+| UI UX Pro Max | 检查文字对比度、触控面积、键盘焦点、窄屏和表单反馈。 |
+| LeiBox | 按用途选择局部交互，优先适配现有组件，避免为装饰引入整套依赖。 |
+| Stageshow | 让动作与结果相连。只强调变化，给人留出读数和继续操作的时间。 |
+| LSF Website Design | 在同一状态查看真实画面和操作过程，定位遮挡、焦点丢失与布局跳动。 |
 
-示例：检查设置页截图，按影响大小列出问题和修改建议；或优化详情页的圆角、间距和数字层级，沿用现有品牌规范。
+## 在 Codex 中使用
 
-## 文件
+将仓库文件放入 `$CODEX_HOME/skills/ui-visual-review/`，未设置 `CODEX_HOME` 时使用 `~/.codex/skills/ui-visual-review/`。保留 `agents/` 和 `references/` 目录，在新会话中用 `$ui-visual-review` 调用。
 
-- [SKILL.md](SKILL.md)：规则、工作流程与检查清单。
-- [agents/openai.yaml](agents/openai.yaml)：Codex 界面显示信息。
-- [SOURCE_AND_LICENSE.md](SOURCE_AND_LICENSE.md)：原创来源与许可说明。
-- [LICENSE](LICENSE)：MIT 许可证。
+- `用 $ui-visual-review 只看这张截图，指出最影响首次使用的问题。`
+- `用 $ui-visual-review 优化当前页面，修复窄屏重叠和按钮跳动，保留现有功能。`
 
-本项目仅包含文本文件，无额外软件依赖。尚未完成真实 UI 调用测试。
+本技能仅含文本文件。实际界面验证需要可运行的项目和相应的测试环境。
+
+[界面元数据](agents/openai.yaml) · [来源说明](SOURCE_AND_LICENSE.md) · [MIT 许可证](LICENSE)
